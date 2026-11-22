@@ -63,7 +63,7 @@ st.markdown(
 Interaktive Demo zur **Tourenplanung für den Winterdienst**: Ein Räumfahrzeug muss in seinem Bezirk
 **jede Straße mindestens einmal räumen** - stark befahrene Hauptstraßen sogar zweimal pro Schicht.
 Gesucht ist die **kürzeste geschlossene Rundtour**, die das erfüllt (das (verallgemeinerte)
-**Chinesische Postbotenproblem** / Route Inspection Problem). Anders als bei den meisten
+**Chinesische Postbotenproblem** / Chinese Postman Problem, auch Route Inspection Problem). Anders als bei den meisten
 Tourenplanungsproblemen in diesem Portfolio ist dieses Problem **polynomiell exakt lösbar** - die
 eigentliche Frage ist nur, wie man die Kreuzungen mit ungerader Straßenanzahl klug paart. Details im
 Expander "Wie funktioniert diese Demo?" unten sowie formal hergeleitet im Expander "📐 Mathematische
@@ -75,7 +75,7 @@ Formulierung".
 with st.expander("💬 In einfachen Worten"):
     st.markdown(
         """
-Ein Räumfahrzeug muss in seinem Bezirk **jede Straße** befahren, die Hauptstraßen zweimal, und am Ende zum Ausgangspunkt zurückkehren. Gesucht ist die kürzeste solche **Rundtour**. Die Pflichtstrecke steht fest. Sparen lässt sich nur bei den **Leerfahrten**, den Wegen, auf denen nichts Neues geräumt wird. Sie sind nötig, weil an manchen Kreuzungen eine ungerade Zahl von Pflichtfahrten endet. Diese **ungeraden Kreuzungen** muss man paarweise durch Zusatzwege verbinden. Die Demo vergleicht auf zufällig erzeugten Straßennetzen eine gierige Paarung nach Luftlinie, eine exakte Paarung und ein Suchverfahren. So zeigt sie, wie viel Leerfahrt die einfache Regel gegenüber der besten Paarung verschenken kann.
+Ein Räumfahrzeug muss in seinem Bezirk **jede Straße** befahren, die Hauptstraßen zweimal, und am Ende zum Ausgangspunkt zurückkehren. Gesucht ist die kürzeste solche **Rundtour**. Die Pflichtstrecke steht fest. Sparen lässt sich nur bei den **Leerfahrten**, den Wegen, auf denen nichts Neues geräumt wird. Sie sind nötig, weil an manchen Kreuzungen eine ungerade Zahl von Pflichtfahrten endet. Diese **ungeraden Kreuzungen** muss man paarweise durch Zusatzwege verbinden. Die Demo vergleicht auf zufällig erzeugten Straßennetzen eine gierige Paarung (englisch Greedy) nach Luftlinie, eine exakte Paarung und ein Suchverfahren (Simulated Annealing). So zeigt sie, wie viel Leerfahrt die einfache Regel gegenüber der besten Paarung verschenken kann.
 
 [Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/winterdienst-touren-erklaert.html)
         """
@@ -258,13 +258,13 @@ vorgegebene Anzahl mal räumen** - normale Wohnstraßen 1x pro Schicht, verkehrs
 2x. Gesucht ist die kürzeste **geschlossene Rundtour**, die das erfüllt. Das ist die
 Verallgemeinerung des klassischen Eulerpfad-Rätsels "Haus vom Nikolaus" (dort: jede Kante genau 1x,
 lösbar wenn 0 oder 2 Knoten ungeraden Grad haben) auf beliebige Pflicht-Häufigkeiten je Straße - in
-der Literatur das **Chinesische Postbotenproblem** (Route Inspection Problem). Dieselbe Modellierung
+der Literatur das **Chinesische Postbotenproblem** (Chinese Postman Problem, auch Route Inspection Problem). Dieselbe Modellierung
 passt genauso auf Straßenreinigung, Briefzustellung oder Zählerablesung - überall dort, wo ein
 Fahrzeug jede Kante eines Netzwerks bedienen muss, statt nur bestimmte Punkte anzufahren (der
 Unterschied zum klassischen Fahrzeugrouting in `vrp_demo`).
 
 **Das Straßennetz:** Zufällig gestreute Kreuzungen, jede mit ihren $k$ nächstgelegenen Kreuzungen
-verbunden (genau dasselbe Erzeugungsprinzip wie das Hintergrund-Straßennetz in `vrp_demo`) - dadurch
+verbunden (k-Nearest-Neighbor-Graph, genau dasselbe Erzeugungsprinzip wie das Hintergrund-Straßennetz in `vrp_demo`) - dadurch
 entsteht ein unregelmäßiges, aber realistisches Netz, in dem Luftlinien- und tatsächliche
 Netzwerkdistanz zwischen zwei Kreuzungen oft spürbar auseinanderfallen (kein direkter Durchgang
 vorhanden). Die längsten Straßen (meist die verbindenden Hauptachsen zwischen entfernten Bereichen)
@@ -306,17 +306,17 @@ with st.expander("📐 Mathematische Formulierung"):
     # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/winterdienst-touren-erklaert.json, nicht von Hand ändern)
     st.markdown(
         r"""
-**Lesehilfe.** Gegeben ist ein zusammenhängendes Straßennetz aus Kreuzungen und Straßen mit Längen und Pflichtzahlen (einmal oder zweimal räumen). Gesucht ist eine geschlossene Rundtour minimaler Länge, die jede Straße mindestens so oft befährt, wie ihre Pflichtzahl verlangt.
+**Lesehilfe.** Gegeben ist ein zusammenhängender, ungerichteter Graph (das Straßennetz) aus Kreuzungen und Straßen mit Längen und Pflichtzahlen (einmal oder zweimal räumen). Gesucht ist ein geschlossener Kantenzug (Rundtour) minimaler Länge, der jede Straße mindestens so oft befährt, wie ihre Pflichtzahl verlangt.
 
 | Symbol | Bedeutung |
 |---|---|
-| $G=(V,E)$ | Straßennetz mit Kreuzungen $V$ und Straßen $E$ |
+| $G=(V,E)$ | Graph (Straßennetz) mit Kreuzungen $V$ und Straßen $E$ |
 | $\ell_e$ | Länge der Straße $e$ |
 | $r_e$ | Pflichtzahl der Straße $e$ (einmal oder zweimal räumen) |
-| $x_e$ | Zahl der Durchfahrten der Straße $e$ in der Tour |
-| $T$ | ungerade Kreuzungen: dort endet eine ungerade Zahl von Pflichtfahrten |
+| $x_e$ | Zahl der Durchläufe der Straße $e$ in der Tour |
+| $T$ | ungerade Kreuzungen (ungerader Grad): dort endet eine ungerade Zahl von Pflichtfahrten |
 | $d(u,v)$ | Länge des kürzesten Wegs zwischen den Kreuzungen $u$ und $v$ |
-| $M$ | Paarung der Kreuzungen aus $T$ (jede genau einmal) |
+| $M$ | perfekte Paarung der Kreuzungen aus $T$ (jede genau einmal) |
 
 [Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/winterdienst-touren-erklaert.html#fachleute)
         """
