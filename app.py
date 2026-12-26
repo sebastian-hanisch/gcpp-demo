@@ -227,7 +227,7 @@ with st.expander("🔧 Wie wir das erreichen – vollständiger Methodenvergleic
     beschreibungen = {
         "Gierige Paarung": "Paart ungerade Kreuzungen nach Luftliniendistanz - schnell, aber ohne Rücksicht auf den tatsächlichen Straßen-Umweg.",
         "Exakt (Minimum-Weight Matching)": "Minimum-Weight Perfect Matching (Edmonds & Johnson 1973) auf den echten kürzesten Straßennetz-Wegen zwischen den ungeraden Kreuzungen - beweisbar optimal.",
-        "Metaheuristik (Simulated Annealing)": "Lokale Suche über den Raum aller Paarungen, startend bei der gierigen Lösung - trifft bei kleinen bis mittleren Netzen (bis etwa 40 Kreuzungen) fast immer dieselbe Paarung wie das exakte Verfahren (299 von 300 geprüften Netzen), bleibt bei sehr großen Netzen (100 bis 200 Kreuzungen) aber oft darüber (in 30 geprüften Netzen 14-mal exakt gleich, sonst bis etwa 17 % mehr Leerfahrten) - ohne Optimalitätsgarantie.",
+        "Metaheuristik (Simulated Annealing)": "Lokale Suche über den Raum aller Paarungen, startend bei der gierigen Lösung, ohne Optimalitätsgarantie. Gemessen mit 3 Straßen je Kreuzung und 20 % Hauptstraßen: bei 10, 20, 30 und 40 Kreuzungen (Zufalls-Seeds 0 bis 74, 300 Netze) dieselbe Leerfahrtenlänge wie das exakte Verfahren in 295 Netzen, sonst bis 9,8 % mehr; bei 100, 150 und 200 Kreuzungen (Zufalls-Seeds 0 bis 3, 12 Netze) in 2 Netzen, sonst bis 23 % mehr.",
     }
     for tab, name in zip(tabs[:-1], METHODEN_REIHENFOLGE):
         with tab:
@@ -366,8 +366,9 @@ Gerüst - die drei Methoden unterscheiden sich AUSSCHLIESSLICH in Schritt 4 (`_p
 `_paarung_metaheuristik` verbessert die gierige Paarung per Simulated Annealing über
 Paarungs-Vertauschungen).
 
-**Quelle:** J. Edmonds, E. L. Johnson. *Matching, Euler tours and the Chinese postman.*
-Mathematical Programming, Volume 5, Issue 1 (1973), 88-124.
+**Quellen:** R. C. Larson, A. R. Odoni, *Urban Operations Research*, [Abschnitt 6.4.4, Algorithmus 6.5](https://web.mit.edu/urban_or_book/www/book/chapter6/6.4.4.html):
+ungerade Kreuzungen kürzestmöglich paaren, dann ein Eulerkreis. Das Buch stützt das auf die Matching-Theorie vor allem von J. Edmonds
+und verweist auf J. Edmonds, E. L. Johnson, *Matching, Euler tours and the Chinese postman*, Mathematical Programming 5 (1973), 88-124.
 """
     )
 

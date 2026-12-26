@@ -22,6 +22,15 @@ Schwesterdemo zu [arc-routing-demo](https://github.com/sebastian-hanisch/arc-rou
 - PDF-Export, Permalink
 - Mathematische Herleitung (inkl. Beweis der Optimalität über die Matching-Formulierung) im Expander „Mathematische Formulierung“
 
+## Wie nah kommt die Metaheuristik heran?
+
+Gemessen mit 3 Straßen je Kreuzung und 20 % Hauptstraßen: bei 10, 20, 30 und 40 Kreuzungen (Zufalls-Seeds 0 bis 74, 300 Netze) dieselbe Leerfahrtenlänge wie das exakte Verfahren in 295 Netzen, sonst bis 9,8 % mehr; bei 100, 150 und 200 Kreuzungen (Zufalls-Seeds 0 bis 3, 12 Netze) in 2 Netzen, sonst bis 23 % mehr.
+Nachgerechnet in `tests/test_claims.py`.
+
+## Quellen
+
+R. C. Larson, A. R. Odoni, *Urban Operations Research*, [Abschnitt 6.4.4, Algorithmus 6.5](https://web.mit.edu/urban_or_book/www/book/chapter6/6.4.4.html): ungerade Kreuzungen kürzestmöglich paaren, dann ein Eulerkreis. Das Buch stützt das auf die Matching-Theorie vor allem von J. Edmonds und verweist auf J. Edmonds, E. L. Johnson, *Matching, Euler tours and the Chinese postman*, Mathematical Programming 5 (1973), 88-124.
+
 ## Lokal ausführen
 
 ```bash

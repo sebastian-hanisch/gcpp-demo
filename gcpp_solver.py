@@ -119,7 +119,8 @@ def _paarung_metaheuristik(
     reichte bei größeren Netzen (200 Kreuzungen, ~100 ungerade Knoten) nicht
     mehr aus - live beobachtet: mit `800*n` blieb die Suche bei 155% über dem
     Optimum stehen (nicht besser als die gierige Paarung), mit `120*n²` auf
-    unter 3%, bei weiterhin < 3s Rechenzeit. Bei kleinen Netzen (< 40
+    unter 3% (Zufalls-Seed 0; bei anderen Seeds bis 11,1%), bei weiterhin
+    < 3s Rechenzeit. Bei kleinen Netzen (< 40
     ungerade Knoten, dem ursprünglich getesteten Bereich) bleibt das
     Verhalten identisch zur linearen Formel."""
     if iterationen is None:
