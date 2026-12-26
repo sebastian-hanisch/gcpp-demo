@@ -24,7 +24,7 @@ Schwesterdemo zu [arc-routing-demo](https://github.com/sebastian-hanisch/arc-rou
 
 ## Wie nah kommt die Metaheuristik heran?
 
-Gemessen mit 3 Straßen je Kreuzung und 20 % Hauptstraßen: bei 10, 20, 30 und 40 Kreuzungen (Zufalls-Seeds 0 bis 74, 300 Netze) dieselbe Leerfahrtenlänge wie das exakte Verfahren in 295 Netzen, sonst bis 9,8 % mehr; bei 100, 150 und 200 Kreuzungen (Zufalls-Seeds 0 bis 3, 12 Netze) in 2 Netzen, sonst bis 23 % mehr.
+Gemessen mit 3 Straßen je Kreuzung und 20 % Hauptstraßen: bei 10, 20, 30 und 40 Kreuzungen (Zufalls-Seeds 0 bis 74, 300 Netze) dieselbe Leerfahrtenlänge wie das exakte Verfahren in mindestens 295 Netzen, sonst bis 10 % mehr (beides je nach Rechner leicht verschieden); bei 100, 150 und 200 Kreuzungen (Zufalls-Seeds 0 bis 3, 12 Netze) in 2 Netzen, sonst bis 23 % mehr.
 Nachgerechnet in `tests/test_claims.py`.
 
 ## Quellen

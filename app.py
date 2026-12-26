@@ -227,7 +227,7 @@ with st.expander("🔧 Wie wir das erreichen – vollständiger Methodenvergleic
     beschreibungen = {
         "Gierige Paarung": "Paart ungerade Kreuzungen nach Luftliniendistanz - schnell, aber ohne Rücksicht auf den tatsächlichen Straßen-Umweg.",
         "Exakt (Minimum-Weight Matching)": "Minimum-Weight Perfect Matching (Edmonds & Johnson 1973) auf den echten kürzesten Straßennetz-Wegen zwischen den ungeraden Kreuzungen - beweisbar optimal.",
-        "Metaheuristik (Simulated Annealing)": "Lokale Suche über den Raum aller Paarungen, startend bei der gierigen Lösung, ohne Optimalitätsgarantie. Gemessen mit 3 Straßen je Kreuzung und 20 % Hauptstraßen: bei 10, 20, 30 und 40 Kreuzungen (Zufalls-Seeds 0 bis 74, 300 Netze) dieselbe Leerfahrtenlänge wie das exakte Verfahren in 295 Netzen, sonst bis 9,8 % mehr; bei 100, 150 und 200 Kreuzungen (Zufalls-Seeds 0 bis 3, 12 Netze) in 2 Netzen, sonst bis 23 % mehr.",
+        "Metaheuristik (Simulated Annealing)": "Lokale Suche über den Raum aller Paarungen, startend bei der gierigen Lösung, ohne Optimalitätsgarantie. Gemessen mit 3 Straßen je Kreuzung und 20 % Hauptstraßen: bei 10, 20, 30 und 40 Kreuzungen (Zufalls-Seeds 0 bis 74, 300 Netze) dieselbe Leerfahrtenlänge wie das exakte Verfahren in mindestens 295 Netzen, sonst bis 10 % mehr (beides je nach Rechner leicht verschieden); bei 100, 150 und 200 Kreuzungen (Zufalls-Seeds 0 bis 3, 12 Netze) in 2 Netzen, sonst bis 23 % mehr.",
     }
     for tab, name in zip(tabs[:-1], METHODEN_REIHENFOLGE):
         with tab:

@@ -29,9 +29,10 @@ def _vergleich(groessen, seeds):
 
 def test_metaheuristik_bei_kleinen_und_mittleren_netzen():
     gleich, netze, groesster = _vergleich((10, 20, 30, 40), range(75))
-    assert (gleich, netze, round(groesster, 1)) == (295, 300, 9.8)
+    # Windows: 295 Netze, bis 9,8 %; Linux (CI): 296 Netze, bis 6,2 %.
+    assert netze == 300 and gleich >= 295 and groesster <= 10
     for text in (README, APP):
-        assert "300 Netze) dieselbe Leerfahrtenlänge wie das exakte Verfahren in 295 Netzen, sonst bis 9,8 % mehr" in text
+        assert "300 Netze) dieselbe Leerfahrtenlänge wie das exakte Verfahren in mindestens 295 Netzen, sonst bis 10 % mehr (beides je nach Rechner leicht verschieden)" in text
 
 
 def test_metaheuristik_bei_grossen_netzen():
